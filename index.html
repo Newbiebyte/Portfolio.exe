@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineered Strategy</title>
+    <meta name="description" content="Translating complex hardware systems into scalable business architecture.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F9F8F3;
+            --grid-color: #EAE8DF;
+            --text-primary: #1A1D20;
+            --text-secondary: #5a5f65;
+            --accent-color: #C58243;
+            --accent-hover: #b07238;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+
+            --header-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Global Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typography Hierarchy */
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .ref-tag, .coordinates, .btn-text, label, .footer-links, .footer-copyright {
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .ref-tag {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .border-top {
+            border-top: 1px solid var(--text-primary);
+        }
+
+        /* Header & Nav */
+        .glass-header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(249, 248, 243, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--grid-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            text-transform: lowercase;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--text-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary .btn-text {
+            color: #fff;
+        }
+
+        /* Executive Summary Hero */
+        .hero-section {
+            min-height: calc(100vh - var(--header-height));
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            white-space: pre-line;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+        }
+
+        .hero-visual {
+            position: relative;
+            border: 2px solid var(--text-primary);
+            padding: 2rem;
+            background: #fff;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+        }
+
+        .hero-visual svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .coordinates {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+        }
+
+        .coordinates.bottom-right {
+            top: auto;
+            bottom: 0.5rem;
+            left: auto;
+            right: 0.5rem;
+        }
+
+        /* Vector Graphic Animations */
+        .hero-node {
+            fill: var(--text-primary);
+            transition: r 0.3s ease;
+        }
+        .hero-node:hover {
+            r: 6;
+        }
+        .hero-edge {
+            stroke: var(--text-primary);
+            stroke-width: 1;
+            opacity: 0.3;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+        .draw-in .hero-edge {
+            animation: dashDraw 1.5s ease forwards;
+        }
+
+        @keyframes dashDraw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Methodology */
+        .methodology-section {
+            background-color: transparent;
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+        }
+
+        .phases-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .phase-block {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            border-top: 1px solid var(--grid-color);
+            padding-top: 2rem;
+            position: relative;
+        }
+
+        .phase-header h3 {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-header .subtitle {
+            font-size: 1rem;
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+        }
+
+        /* Phase 01: Plot Vectors */
+        .phase-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .phase-list {
+            list-style: none;
+        }
+        .phase-list li {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--grid-color);
+        }
+
+        .blueprint-chart {
+            border: 2px solid var(--text-primary);
+            height: 300px;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blueprint-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            border-bottom: 2px solid var(--accent-color);
+            border-right: 2px dashed var(--text-primary);
+            transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .blueprint-chart.visible .blueprint-line.line-1 { width: 40%; height: 50%; }
+        .blueprint-chart.visible .blueprint-line.line-2 { width: 70%; height: 80%; border-color: var(--text-secondary); }
+
+        /* Phase 02: Nodes */
+        .nodes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .node-card {
+            border: 1px solid var(--text-primary);
+            background: #fff;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .node-card .node-id {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .node-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .node-card p {
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .node-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--text-primary);
+            border-radius: 50%;
+            align-self: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        /* Phase 03: Progress */
+        .progress-container {
+            margin-top: 2rem;
+        }
+
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-track {
+            height: 4px;
+            background-color: var(--grid-color);
+            position: relative;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: var(--text-primary);
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Case Studies */
+        .archive-header {
+            margin-bottom: 4rem;
+        }
+
+        .archive-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .archive-header p {
+            font-size: 1.15rem;
+            max-width: 600px;
+        }
+
+        .dossiers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .dossier-card {
+            background: #fff;
+            border: 2px solid var(--text-primary);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .dossier-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 12px 12px 0px rgba(26, 29, 32, 1);
+        }
+
+        .dossier-header {
+            background-color: #A7AEB6;
+            padding: 1rem;
+            border-bottom: 2px solid var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dossier-header .ref-tag {
+            margin: 0;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .dossier-body {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            border: 1px solid var(--text-primary);
+            padding: 0.2rem 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+        }
+
+        .dossier-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .dossier-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .dossier-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid var(--grid-color);
+            padding-top: 1.5rem;
+        }
+
+        .impact {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .impact-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .impact-value {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text-primary);
+            background: transparent;
+            padding: 0.5rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--text-primary);
+            color: #fff;
+        }
+
+        /* Contact */
+        .contact-section {
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-card {
+            background: #fff;
+            border: 2px solid var(--text-primary);
+            padding: 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 12px 12px 0px rgba(26, 29, 32, 1);
+        }
+
+        .contact-card h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .protocol-form {
+            margin-top: 3rem;
+            border-top: 2px solid var(--text-primary);
+            padding-top: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-top: 0.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--text-secondary);
+            padding: 0.5rem 0;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Terminal Input States */
+        input:focus, textarea:focus {
+            border-bottom: 2px solid var(--text-primary);
+        }
+
+        .input-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 18px;
+            background-color: var(--accent-color);
+            bottom: 8px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        input:focus + .input-wrapper::after,
+        textarea:focus + .input-wrapper::after,
+        .input-wrapper.focused::after {
+            opacity: 1;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--grid-color);
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        .security-notice {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            max-width: 400px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        .main-footer {
+            padding: 2rem 0;
+            background-color: transparent;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .phase-block {
+                grid-template-columns: 1fr;
+            }
+            
+            .dossiers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                justify-content: center;
+                gap: 1rem;
+                height: auto;
+                padding: 1rem 2rem;
+            }
+            .glass-header {
+                height: auto;
+            }
+            nav {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .dossiers-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .contact-card {
+                padding: 2rem;
+            }
+            .form-footer {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    
+    <header id="main-header" class="glass-header">
+        <div class="header-container">
+            <div class="logo" id="site-name"></div>
+            <nav id="main-nav"></nav>
+            <button id="cta-button" class="btn-primary"></button>
+        </div>
+    </header>
+
+    <main>
+        <section id="executive-summary" class="hero-section section-padding">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1 id="hero-title"></h1>
+                    <p id="hero-subtitle"></p>
+                </div>
+                <div class="hero-visual" id="hero-visual-container">
+                    <!-- The vector graphic will be drawn here -->
+                    <div class="coordinates">X:00.00 / Y:00.00</div>
+                    <svg viewBox="0 0 400 400" id="hero-node-svg">
+                        <g id="hero-nodes"></g>
+                        <g id="hero-edges"></g>
+                    </svg>
+                    <div class="coordinates bottom-right">X:100.00 / Y:100.00</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="methodology" class="section-padding methodology-section border-top">
+            <div class="container">
+                <div class="section-header">
+                    <div class="ref-tag">REF: MTHD-01 // ANALYTICAL FRAMEWORK</div>
+                    <h2 id="methodology-title"></h2>
+                    <p id="methodology-desc"></p>
+                </div>
+                
+                <div id="phases-container" class="phases-container">
+                    <!-- Phases injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="case-studies" class="section-padding case-studies-section border-top">
+            <div class="container">
+                <div class="archive-header">
+                    <div class="ref-tag" id="archive-section-tag"></div>
+                    <h2 id="archive-title"></h2>
+                    <p id="archive-desc"></p>
+                </div>
+
+                <div id="dossiers-container" class="dossiers-grid">
+                    <!-- Dossiers injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding contact-section border-top">
+            <div class="container">
+                <div class="contact-card">
+                    <h2 id="contact-title"></h2>
+                    <div class="ref-tag" id="contact-subtitle"></div>
+                    
+                    <form id="contact-form" class="protocol-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label id="label-entity"></label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="input-entity" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label id="label-comms"></label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="input-comms" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label id="label-objective"></label>
+                            <div class="input-wrapper">
+                                <textarea id="input-objective" rows="4" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-footer">
+                            <p id="security-notice" class="security-notice"></p>
+                            <button type="submit" id="submit-btn" class="btn-primary cta-transmit">
+                                <span class="btn-text"></span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer border-top">
+        <div class="container footer-container">
+            <div id="footer-copyright" class="footer-copyright"></div>
+            <div id="footer-links" class="footer-links"></div>
+        </div>
+    </footer>
+
+    <script>
+        const siteData = {
+          "global": {
+            "siteName": "ENGINEERED STRATEGY",
+            "nav": [
+              { "id": "executive-summary", "label": "Executive Summary" },
+              { "id": "methodology", "label": "Methodology" },
+              { "id": "case-studies", "label": "Case Studies" },
+              { "id": "contact", "label": "Contact" }
+            ],
+            "cta": "REQUEST AUDIT",
+            "footer": {
+              "copyright": "REF: STRAT-MECH-2024 // ALL RIGHTS RESERVED",
+              "links": [
+                "Archive",
+                "Documentation",
+                "Privacy"
+              ]
+            }
+          },
+          "executiveSummary": {
+            "title": "Engineering Precision.\\nStrategic Clarity.",
+            "subtitle": "Translating complex hardware systems into scalable business architecture. Bridging the gap between rigorous technical realities and high-level market strategy."
+          },
+          "methodology": {
+            "title": "The Analytical Rigor",
+            "description": "Our methodology is rooted in absolute precision. We dismantle complex business challenges using unyielding logic structures, isolating variables to engineer scalable, definitive solutions.",
+            "phases": [
+              {
+                "id": "phase-01",
+                "title": "Phase 01",
+                "subtitle": "Data-Driven Dissection",
+                "description": "We bypass qualitative assumptions, relying exclusively on empirically validated datasets. Every operational constraint is mapped and quantified before structural modeling begins.",
+                "points": [
+                  "[A] Quantitative Baseline assessment",
+                  "[B] Constraint Identification Matrix",
+                  "[C] Variance Tolerance Modeling"
+                ]
+              },
+              {
+                "id": "phase-02",
+                "title": "Phase 02",
+                "subtitle": "MECE Structural Breakdown",
+                "nodes": [
+                  {
+                    "id": "NODE .01",
+                    "title": "Market Segmentation",
+                    "description": "Isolating distinct addressable markets without overlap to ensure precise resource allocation models."
+                  },
+                  {
+                    "id": "NODE .02",
+                    "title": "Cost Architecture",
+                    "description": "Deconstructing fixed vs. variable overheads into highly granular, mutually exclusive expense categories."
+                  },
+                  {
+                    "id": "NODE .03",
+                    "title": "Revenue Streams",
+                    "description": "Analyzing income vectors completely independently to mitigate cross-contamination in forecasting."
+                  }
+                ]
+              },
+              {
+                "id": "phase-03",
+                "title": "Phase 03",
+                "subtitle": "End-to-End Execution",
+                "description": "Strategy isolated from execution is merely theoretical architecture. We engineer the transition from structural modeling to operational deployment, embedding control mechanisms at every node.",
+                "metrics": [
+                  { "label": "Implementation Tolerance", "value": "+/- 2.5%" },
+                  { "label": "Structural Integrity", "value": "99.9%" }
+                ]
+              }
+            ]
+          },
+          "caseStudies": {
+            "section": "ARCHIVE > DOSSIERS",
+            "title": "Strategic Archives",
+            "description": "An exhaustive index of executive briefings and technical dossiers.\\nHighlighting architectural interventions in business structures, demonstrating clear impact metrics and engineered methodologies.",
+            "dossiers": [
+              {
+                "ref": "REF: ALPHA-99",
+                "tags": ["UNIT ECONOMICS", "SCALING"],
+                "title": "Optimization of Logistics Network",
+                "description": "Restructuring global supply chain vectors to reduce latency and improve unit economics through automated node distribution.",
+                "impact": "+42% Throughput",
+                "linkText": "VIEW SPECS"
+              },
+              {
+                "ref": "REF: BETA-42",
+                "tags": ["HARDWARE STRATEGY", "R&D"],
+                "title": "Next-Gen Processor Architecture",
+                "description": "Developed a proprietary market entry framework for quantum-adjacent computing hardware, minimizing regulatory friction.",
+                "impact": "-18 mo. Time-to-Market",
+                "linkText": "VIEW SPECS"
+              },
+              {
+                "ref": "REF: GAMMA-87",
+                "tags": ["MARKET PENETRATION", "SAAS"],
+                "title": "Enterprise SaaS Realignment",
+                "description": "Pivoted core software offering from monolithic architecture to microservices, enabling enterprise-scale deployment.",
+                "impact": "3.2x ARR Growth",
+                "linkText": "VIEW SPECS"
+              }
+            ]
+          },
+          "contact": {
+            "title": "INITIATE PROTOCOL",
+            "subtitle": "STRAT-REQ-FORM-V2.4 // CONFIDENTIAL",
+            "fields": {
+              "entity": { "label": "ENTITY IDENTIFIER (NAME)", "placeholder": "Enter corporate entity name" },
+              "comms": { "label": "PRIMARY COMMS CHANNEL", "placeholder": "Direct line or email coordinate" },
+              "objective": { "label": "STRATEGIC OBJECTIVE // MISSION PARAMETERS", "placeholder": "Detail the structural inefficiency or growth vector..." }
+            },
+            "securityNotice": "DATA TRANSMISSION IS SECURE. END-TO-END ENCRYPTION ACTIVE. EXPECT RESPONSE WITHIN 24 OPERATIONAL HOURS.",
+            "submitBtn": "TRANSMIT DATA"
+          }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                populateContent(siteData);
+                setupAnimations();
+                setupContactForm();
+                drawHeroVectors();
+            } catch (error) {
+                console.error("Error loading content:", error);
+            }
+        });
+
+        function populateContent(data) {
+            // Global
+            document.getElementById('site-name').textContent = data.global.siteName;
+            
+            const nav = document.getElementById('main-nav');
+            data.global.nav.forEach(item => {
+                const a = document.createElement('a');
+                a.href = `#${item.id}`;
+                a.textContent = item.label;
+                nav.appendChild(a);
+            });
+            
+            document.querySelector('#cta-button').innerHTML = `<span class="btn-text">${data.global.cta}</span>`;
+
+            // Executive Summary
+            document.getElementById('hero-title').textContent = data.executiveSummary.title.replace(/\\n/g, '\n');
+            document.getElementById('hero-subtitle').textContent = data.executiveSummary.subtitle;
+
+            // Methodology
+            document.getElementById('methodology-title').textContent = data.methodology.title;
+            document.getElementById('methodology-desc').textContent = data.methodology.description;
+
+            const phasesContainer = document.getElementById('phases-container');
+            data.methodology.phases.forEach((phase, index) => {
+                const phaseBlock = document.createElement('div');
+                phaseBlock.className = 'phase-block';
+                
+                let contentHTML = '';
+                
+                if (phase.id === 'phase-01') {
+                    contentHTML = `
+                        <div class="phase-content">
+                            <p>${phase.description}</p>
+                            <ul class="phase-list">
+                                ${phase.points.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="blueprint-chart" id="blueprint-chart">
+                            <div class="coordinates">FIG 1.1: VARIANCE SCATTER PLOT</div>
+                            <div class="blueprint-line line-1"></div>
+                            <div class="blueprint-line line-2"></div>
+                        </div>
+                    `;
+                } else if (phase.id === 'phase-02') {
+                    contentHTML = `
+                        <div class="nodes-grid">
+                            ${phase.nodes.map(node => `
+                                <div class="node-card">
+                                    <div class="node-id">${node.id}</div>
+                                    <h4>${node.title}</h4>
+                                    <p>${node.description}</p>
+                                    <div class="node-dot"></div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (phase.id === 'phase-03') {
+                    contentHTML = `
+                        <div class="phase-content">
+                            <p>${phase.description}</p>
+                            <div class="progress-container">
+                                ${phase.metrics.map((m, i) => `
+                                    <div class="progress-item">
+                                        <div class="progress-header">
+                                            <span>${m.label}</span>
+                                            <span>${m.value}</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div class="progress-bar" data-target="${m.value.replace(/[^0-9.]/g, '')}%"></div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="blueprint-chart">
+                           <div class="coordinates">FIG 3.5 EXECUTION SCHEMATIC</div>
+                           <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                               <path d="M0,100 L100,0 L100,100 Z" fill="rgba(26,29,32,0.05)" />
+                               <line x1="10" y1="90" x2="90" y2="10" stroke="var(--text-primary)" stroke-width="2" />
+                           </svg>
+                        </div>
+                    `;
+                }
+
+                phaseBlock.innerHTML = `
+                    <div class="phase-header">
+                        <h3>${phase.title}</h3>
+                        <div class="subtitle">${phase.subtitle}</div>
+                    </div>
+                    <div class="phase-details" style="${phase.id === 'phase-02' ? 'grid-column: 1 / -1;' : ''}">
+                        ${contentHTML}
+                    </div>
+                `;
+                phasesContainer.appendChild(phaseBlock);
+            });
+
+            // Case Studies
+            document.getElementById('archive-section-tag').textContent = data.caseStudies.section;
+            document.getElementById('archive-title').textContent = data.caseStudies.title;
+            document.getElementById('archive-desc').textContent = data.caseStudies.description.replace(/\\n/g, '\n');
+
+            const dossiersContainer = document.getElementById('dossiers-container');
+            data.caseStudies.dossiers.forEach(dossier => {
+                const card = document.createElement('div');
+                card.className = 'dossier-card';
+                card.innerHTML = `
+                    <div class="dossier-header">
+                        <div class="ref-tag">${dossier.ref}</div>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                    </div>
+                    <div class="dossier-body">
+                        <div class="tags">
+                            ${dossier.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <h3>${dossier.title}</h3>
+                        <p>${dossier.description}</p>
+                        <div class="dossier-footer">
+                            <div class="impact">
+                                <span class="impact-label">IMPACT METRIC</span>
+                                <span class="impact-value">${dossier.impact}</span>
+                            </div>
+                            <button class="btn-outline">${dossier.linkText}</button>
+                        </div>
+                    </div>
+                `;
+                dossiersContainer.appendChild(card);
+            });
+
+            // Contact
+            document.getElementById('contact-title').textContent = data.contact.title;
+            document.getElementById('contact-subtitle').textContent = data.contact.subtitle;
+            document.getElementById('label-entity').textContent = data.contact.fields.entity.label;
+            document.getElementById('input-entity').placeholder = data.contact.fields.entity.placeholder;
+            document.getElementById('label-comms').textContent = data.contact.fields.comms.label;
+            document.getElementById('input-comms').placeholder = data.contact.fields.comms.placeholder;
+            document.getElementById('label-objective').textContent = data.contact.fields.objective.label;
+            document.getElementById('input-objective').placeholder = data.contact.fields.objective.placeholder;
+            document.getElementById('security-notice').textContent = data.contact.securityNotice;
+            document.querySelector('#submit-btn .btn-text').textContent = data.contact.submitBtn;
+
+            // Footer
+            document.getElementById('footer-copyright').textContent = data.global.footer.copyright;
+            const footerLinks = document.getElementById('footer-links');
+            data.global.footer.links.forEach(link => {
+                const span = document.createElement('span');
+                span.textContent = link;
+                span.style.cursor = "pointer";
+                footerLinks.appendChild(span);
+            });
+        }
+
+        function setupAnimations() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.id === 'blueprint-chart') {
+                            entry.target.classList.add('visible');
+                        }
+                        
+                        if (entry.target.classList.contains('progress-bar')) {
+                            const targetWidth = entry.target.getAttribute('data-target');
+                            entry.target.style.width = targetWidth;
+                        }
+
+                        if (entry.target.id === 'hero-visual-container') {
+                            entry.target.classList.add('draw-in');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            setTimeout(() => {
+                const blueprint = document.getElementById('blueprint-chart');
+                if (blueprint) observer.observe(blueprint);
+
+                const progressBars = document.querySelectorAll('.progress-bar');
+                progressBars.forEach(bar => observer.observe(bar));
+
+                const heroVisual = document.getElementById('hero-visual-container');
+                if(heroVisual) observer.observe(heroVisual);
+            }, 100);
+        }
+
+        function setupContactForm() {
+            const inputs = document.querySelectorAll('#contact-form input, #contact-form textarea');
+            
+            inputs.forEach(input => {
+                const wrapper = input.parentElement;
+                
+                input.addEventListener('focus', () => {
+                    wrapper.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', () => {
+                    wrapper.classList.remove('focused');
+                });
+            });
+
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('submit-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<span class="btn-text">TRANSMITTING...</span>`;
+                
+                setTimeout(() => {
+                    btn.innerHTML = `<span class="btn-text">DATA RECEIVED</span>`;
+                    e.target.reset();
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                    }, 3000);
+                }, 1500);
+            });
+        }
+
+        function drawHeroVectors() {
+            const nodesGroup = document.getElementById('hero-nodes');
+            const edgesGroup = document.getElementById('hero-edges');
+            
+            if(!nodesGroup || !edgesGroup) return;
+
+            const nodes = [];
+            for(let i=0; i<30; i++) {
+                nodes.push({
+                    x: Math.random() * 400,
+                    y: Math.random() * 400
+                });
+            }
+
+            nodes.forEach((n, i) => {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', n.x);
+                circle.setAttribute('cy', n.y);
+                circle.setAttribute('r', '3');
+                circle.setAttribute('class', 'hero-node');
+                nodesGroup.appendChild(circle);
+
+                for(let j=0; j<2; j++) {
+                    const target = nodes[Math.floor(Math.random() * nodes.length)];
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', n.x);
+                    line.setAttribute('y1', n.y);
+                    line.setAttribute('x2', target.x);
+                    line.setAttribute('y2', target.y);
+                    line.setAttribute('class', 'hero-edge');
+                    edgesGroup.appendChild(line);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
